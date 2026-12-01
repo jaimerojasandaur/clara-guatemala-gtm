@@ -1,0 +1,1287 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scaling Clara Global in Guatemala — GTM Executive Brief | Jaime Fernando Rojas Andaur</title>
+
+  <!-- Google Fonts: Editorial Serif (Playfair Display) & Clean Geometric Sans (Inter) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
+    rel="stylesheet"
+  />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Tailwind Custom Design Tokens matching Clara Global's 2026 Visual System -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            clara: {
+              navy: '#152238',
+              deep: '#0F172A',
+              blue: '#1D63ED',
+              magenta: '#D900FF',
+              slate: '#475569',
+              canvas: '#F8FAFC',
+              border: '#E2E8F0',
+              mintBg: '#DCFCE7',
+              mintText: '#15803D',
+              mintBright: '#86EFAC',
+            },
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'Cambria', 'serif'],
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          boxShadow: {
+            card: '0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px -12px rgba(21, 34, 56, 0.08)',
+            mockup: '0 20px 50px -15px rgba(21, 34, 56, 0.16), 0 0 0 1px rgba(226, 232, 240, 0.9)',
+          },
+        },
+      },
+    };
+  </script>
+</head>
+
+<body class="bg-clara-canvas text-clara-deep font-sans antialiased overflow-x-hidden selection:bg-blue-100 selection:text-clara-navy">
+
+  <!-- ===================================================================== -->
+  <!-- STICKY TOP NAVIGATION BAR (Matches Clara's clean executive header)    -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-clara-border print:hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Brand Identity -->
+      <a href="#slide-1" class="flex items-center gap-2.5 group shrink-0">
+        <!-- Clara 4-Point Star Emblem (Inline SVG) -->
+        <span class="w-8 h-8 rounded-full bg-clara-navy flex items-center justify-center shadow-sm">
+          <svg class="w-4 h-4 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M12 2C12.7 7.6 16.4 11.3 22 12C16.4 12.7 12.7 16.4 12 22C11.3 16.4 7.6 12.7 2 12C7.6 11.3 11.3 7.6 12 2Z" />
+          </svg>
+        </span>
+        <div class="flex items-center gap-2">
+          <span class="font-serif font-bold text-lg tracking-tight text-clara-navy">CLARA</span>
+          <span class="hidden sm:inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-semibold bg-blue-50 text-clara-blue border border-blue-100">
+            Global · Guatemala GTM
+          </span>
+        </div>
+      </a>
+
+      <!-- Section Jump Links -->
+      <nav aria-label="Brief sections" class="hidden md:flex items-center gap-1 bg-slate-100/80 p-1 rounded-full border border-slate-200/70">
+        <a
+          href="#slide-1"
+          data-nav-link="slide-1"
+          class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all bg-white text-clara-navy shadow-sm"
+        >
+          01 · Commercial Thesis
+        </a>
+        <a
+          href="#slide-2"
+          data-nav-link="slide-2"
+          class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-clara-slate hover:text-clara-navy transition-all"
+        >
+          02 · Target Accounts
+        </a>
+        <a
+          href="#slide-3"
+          data-nav-link="slide-3"
+          class="nav-pill px-3.5 py-1.5 rounded-full text-xs font-medium text-clara-slate hover:text-clara-navy transition-all"
+        >
+          03 · 90-Day Playbook
+        </a>
+      </nav>
+
+      <!-- Utility Actions -->
+      <div class="flex items-center gap-2">
+        <button
+          id="copy-summary-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-2 rounded-full text-xs font-semibold text-clara-navy bg-slate-100 hover:bg-slate-200/80 border border-slate-200 transition cursor-pointer"
+          title="Copy executive summary text"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+          </svg>
+          <span class="hidden sm:inline">Copy Brief Summary</span>
+          <span class="sm:hidden">Copy</span>
+        </button>
+        <button
+          id="print-btn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-full text-xs font-semibold text-white bg-clara-navy hover:bg-slate-800 transition shadow-sm cursor-pointer"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M6 9V2h12v7"></path>
+            <path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"></path>
+            <rect x="6" y="14" width="12" height="8"></rect>
+          </svg>
+          <span>Print / PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Feedback Container (replaces alert() cleanly) -->
+  <div
+    id="toast-banner"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 bg-clara-navy text-white text-xs font-medium px-4 py-3 rounded-xl shadow-xl border border-slate-700"
+  >
+    <span class="w-2 h-2 rounded-full bg-clara-mintBright shrink-0"></span>
+    <span id="toast-message">Copied to clipboard.</span>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN EXECUTIVE BROCHURE CONTAINER (3 Structured Brochure Sections)    -->
+  <!-- ===================================================================== -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10 sm:space-y-14">
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 1: COVER & COMMERCIAL THESIS                                  -->
+    <!-- =================================================================== -->
+    <section
+      id="slide-1"
+      class="relative bg-white rounded-3xl border border-clara-border shadow-card overflow-hidden"
+    >
+      <!-- Signature Deep Navy Left Accent Bar -->
+      <div class="absolute inset-y-0 left-0 w-2 sm:w-2.5 bg-clara-navy"></div>
+
+      <div class="pl-6 sm:pl-10 pr-5 sm:pr-10 py-8 sm:py-12">
+        <!-- Header Row -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <p class="text-[11px] sm:text-xs font-bold tracking-[0.14em] uppercase text-clara-blue">
+            Guatemala Go-To-Market Brief <span class="text-slate-300 mx-1.5">|</span> Country Lead Proposal
+          </p>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-clara-slate">
+            Slide 01 / 03
+          </span>
+        </div>
+
+        <h1 class="font-serif font-bold text-3xl sm:text-4xl lg:text-[42px] leading-[1.15] text-clara-navy max-w-3xl">
+          Scaling Clara Global in Guatemala
+        </h1>
+        <p class="mt-3 text-sm sm:text-base text-clara-slate max-w-3xl leading-relaxed">
+          Capturing Cross-Border TPV via Regional Parent Expansion &amp; Multi-Entity Finance Workflows
+        </p>
+
+        <!-- Asymmetric Brochure Grid: 55% Thesis Cards / 45% Clara Global Dashboard UI -->
+        <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+
+          <!-- Left Column: 3 Core Thesis Cards -->
+          <div class="lg:col-span-6 flex flex-col justify-between gap-4">
+            <!-- Card 1 -->
+            <article class="bg-white rounded-2xl border border-clara-border p-5 hover:border-blue-200 transition shadow-sm">
+              <div class="flex items-start gap-3.5">
+                <span class="w-8 h-8 rounded-xl bg-blue-50 text-clara-blue border border-blue-100 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                  01
+                </span>
+                <div>
+                  <h2 class="text-sm sm:text-base font-bold text-clara-navy">
+                    The Local Pain Point
+                  </h2>
+                  <p class="mt-1.5 text-xs sm:text-sm text-clara-slate leading-relaxed">
+                    Guatemalan mid-market &amp; regional groups operate across MX, CAM, and the US, yet still run multi-currency reimbursements and approvals on fragmented local banks and spreadsheets.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 2 -->
+            <article class="bg-white rounded-2xl border border-clara-border p-5 hover:border-blue-200 transition shadow-sm">
+              <div class="flex items-start gap-3.5">
+                <span class="w-8 h-8 rounded-xl bg-clara-mintBg text-clara-mintText border border-green-200 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                  02
+                </span>
+                <div>
+                  <h2 class="text-sm sm:text-base font-bold text-clara-navy">
+                    Wedge 1: Parent-Account Expansion
+                  </h2>
+                  <p class="mt-1.5 text-xs sm:text-sm text-clara-slate leading-relaxed">
+                    Unlock immediate, low-CAC TPV by expanding existing Clara Mexico &amp; Colombia enterprise clients that already operate subsidiaries or branches in Guatemala.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Card 3 -->
+            <article class="bg-white rounded-2xl border border-clara-border p-5 hover:border-blue-200 transition shadow-sm">
+              <div class="flex items-start gap-3.5">
+                <span class="w-8 h-8 rounded-xl bg-purple-50 text-purple-700 border border-purple-100 flex items-center justify-center font-bold text-xs shrink-0 mt-0.5">
+                  03
+                </span>
+                <div>
+                  <h2 class="text-sm sm:text-base font-bold text-clara-navy">
+                    Wedge 2: Cross-Border Native Operators
+                  </h2>
+                  <p class="mt-1.5 text-xs sm:text-sm text-clara-slate leading-relaxed">
+                    Win Guatemalan-headquartered multinationals, BPOs, and exporters using Clara Global Reimbursements + Clara Intelligence to automate FX tracking, policy alerts, and ERP closing.
+                  </p>
+                </div>
+              </div>
+            </article>
+          </div>
+
+          <!-- Right Column: Live Interactive Replica of Clara Global Dashboard (Inicio / Panel) -->
+          <div class="lg:col-span-6 flex flex-col">
+            <div class="flex-1 rounded-2xl bg-slate-50 border border-clara-border shadow-mockup overflow-hidden flex flex-col">
+              <!-- Signature Clara Intelligence Gradient Top Bar -->
+              <div class="h-2 w-full bg-gradient-to-r from-clara-blue via-indigo-500 to-clara-magenta"></div>
+
+              <!-- Mockup Top Utility Bar -->
+              <div class="bg-white border-b border-slate-200 px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                <div class="flex items-center gap-2">
+                  <span class="w-5 h-5 rounded-full bg-slate-200 text-slate-600 font-bold text-[10px] flex items-center justify-center">N</span>
+                  <span class="font-semibold text-clara-navy">Northwind Studio</span>
+                  <span class="text-[10px] px-1.5 py-0.5 rounded bg-blue-50 text-clara-blue font-semibold">Demo Clara Global</span>
+                </div>
+                <div class="flex items-center gap-1" role="group" aria-label="Demo role preview">
+                  <button type="button" data-demo-role="Administrador" class="role-btn px-2 py-0.5 rounded-full text-[10px] font-semibold bg-[#0B6CA8] text-white cursor-pointer transition">Admin</button>
+                  <button type="button" data-demo-role="Contador" class="role-btn px-2 py-0.5 rounded-full text-[10px] font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer transition">Contador</button>
+                  <button type="button" data-demo-role="Gerente" class="role-btn px-2 py-0.5 rounded-full text-[10px] font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer transition">Gerente</button>
+                </div>
+              </div>
+
+              <!-- Mockup App Body (Sidebar + Main Panel) -->
+              <div class="flex flex-1 min-h-0">
+                <!-- Mini Clara Navy Sidebar -->
+                <aside class="hidden sm:flex w-32 bg-clara-navy text-slate-300 flex-col p-3 text-[10px] shrink-0">
+                  <div class="flex items-center gap-1.5 mb-4">
+                    <span class="w-4 h-4 rounded-full bg-white text-clara-navy flex items-center justify-center">
+                      <svg class="w-2.5 h-2.5" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C12.7 7.6 16.4 11.3 22 12C16.4 12.7 12.7 16.4 12 22C11.3 16.4 7.6 12.7 2 12C7.6 11.3 11.3 7.6 12 2Z"/></svg>
+                    </span>
+                    <span class="px-1.5 py-0.5 rounded-full bg-blue-200/20 text-blue-200 font-semibold text-[9px]">Global</span>
+                  </div>
+                  <div class="space-y-1">
+                    <div class="px-2 py-1.5 rounded-md bg-white/15 text-white font-semibold">Panel</div>
+                    <div class="px-2 py-1 text-slate-400">Reembolsos</div>
+                    <div class="px-2 py-1 text-slate-400">Clara Intelligence</div>
+                    <div class="px-2 py-1 text-slate-400">Analíticas</div>
+                    <div class="px-2 py-1 text-slate-400">Alertas de gastos</div>
+                    <div class="px-2 py-1 text-slate-400">Equipo</div>
+                    <div class="px-2 py-1 text-slate-400">Reglas</div>
+                  </div>
+                  <div class="mt-auto pt-4 text-[9px] text-slate-500">Global Reimbursements</div>
+                </aside>
+
+                <!-- Main Dashboard Panel Content -->
+                <div class="flex-1 p-3.5 sm:p-4 bg-[#FAFBFD] space-y-3 overflow-hidden">
+                  <div class="flex items-center justify-between">
+                    <div>
+                      <p class="text-sm font-bold text-clara-deep">Inicio</p>
+                      <p id="demo-role-caption" class="text-[10px] text-slate-500">
+                        Vista <span class="font-semibold text-clara-navy">Administrador</span> · Resumen de Northwind Studio
+                      </p>
+                    </div>
+                  </div>
+
+                  <!-- Clara Intelligence Mini Callout -->
+                  <div class="rounded-xl border border-slate-200 bg-white overflow-hidden shadow-xs">
+                    <div class="px-3 py-1.5 bg-gradient-to-r from-clara-blue via-purple-600 to-clara-magenta text-white text-[10px] font-semibold flex items-center gap-1.5">
+                      <span>✦</span> Clara Intelligence
+                    </div>
+                    <div class="px-3 py-2 flex items-center justify-between gap-2">
+                      <div>
+                        <p class="text-[11px] font-bold text-clara-deep">Clara analizó el gasto de tu empresa</p>
+                        <p class="text-[10px] text-slate-500">Tendencias, forecast del próximo mes y tiempos de aprobación.</p>
+                      </div>
+                      <a href="#slide-3" class="text-[10px] font-semibold text-clara-blue whitespace-nowrap hover:underline">Ver analíticas →</a>
+                    </div>
+                  </div>
+
+                  <!-- KPI Grid + Approval Queue -->
+                  <div class="grid grid-cols-1 xl:grid-cols-12 gap-2.5">
+                    <!-- 6 KPI Cards -->
+                    <div class="xl:col-span-7 grid grid-cols-2 sm:grid-cols-3 gap-2">
+                      <div class="bg-white rounded-xl border border-slate-200/80 p-2.5">
+                        <p class="text-[9px] text-slate-500">Aprobados, sin pagar</p>
+                        <p class="mt-1 text-xs font-bold text-clara-deep">MXN 21.9K</p>
+                        <p class="text-[9px] text-slate-400">4 gastos listos</p>
+                      </div>
+                      <div class="bg-white rounded-xl border border-slate-200/80 p-2.5">
+                        <p class="text-[9px] text-slate-500">Pago en proceso</p>
+                        <p class="mt-1 text-xs font-bold text-clara-deep">2</p>
+                        <p class="text-[9px] text-slate-400">En dispersión</p>
+                      </div>
+                      <div class="bg-white rounded-xl border border-slate-200/80 p-2.5">
+                        <p class="text-[9px] text-slate-500">Pagados este mes</p>
+                        <p class="mt-1 text-xs font-bold text-clara-mintText">MXN 0</p>
+                        <p class="text-[9px] text-slate-400">Cierre activo</p>
+                      </div>
+                      <div class="bg-white rounded-xl border border-slate-200/80 p-2.5">
+                        <p class="text-[9px] text-slate-500">Última cotización FX</p>
+                        <p class="mt-1 text-xs font-bold text-clara-deep">Nov 9, 2026</p>
+                        <p class="text-[9px] text-slate-400">Base: MXN</p>
+                      </div>
+                      <div class="bg-white rounded-xl border border-slate-200/80 p-2.5">
+                        <p class="text-[9px] text-slate-500">Miembros activos</p>
+                        <p class="mt-1 text-xs font-bold text-clara-deep">6</p>
+                        <p class="text-[9px] text-slate-400">Multi-país</p>
+                      </div>
+                      <div class="bg-white rounded-xl border border-slate-200/80 p-2.5">
+                        <p class="text-[9px] text-slate-500">Invitaciones</p>
+                        <p class="mt-1 text-xs font-bold text-clara-deep">1</p>
+                        <p class="text-[9px] text-slate-400">Pendiente</p>
+                      </div>
+                    </div>
+
+                    <!-- Esperando aprobación List -->
+                    <div class="xl:col-span-5 bg-white rounded-xl border border-slate-200/80 p-2.5">
+                      <div class="flex items-center justify-between mb-2">
+                        <p class="text-[10px] font-bold text-clara-deep">Esperando aprobación</p>
+                        <span class="text-[9px] text-clara-blue font-semibold">5 pendientes</span>
+                      </div>
+                      <ul class="divide-y divide-slate-100 text-[10px]">
+                        <li class="py-1 flex items-center justify-between gap-2">
+                          <div class="truncate">
+                            <p class="font-semibold text-clara-deep truncate">Valeria Ferrufino</p>
+                            <p class="text-[9px] text-slate-400">1Password · EXP-0021</p>
+                          </div>
+                          <span class="font-bold text-clara-deep shrink-0">USD 476.00</span>
+                        </li>
+                        <li class="py-1 flex items-center justify-between gap-2">
+                          <div class="truncate">
+                            <p class="font-semibold text-clara-deep truncate">Abel Moya</p>
+                            <p class="text-[9px] text-slate-400">LinkedIn · EXP-0007</p>
+                          </div>
+                          <span class="font-bold text-clara-deep shrink-0">MXN 12,500</span>
+                        </li>
+                        <li class="py-1 flex items-center justify-between gap-2">
+                          <div class="truncate">
+                            <p class="font-semibold text-clara-deep truncate">Mario Gerente</p>
+                            <p class="text-[9px] text-slate-400">Marriott · EXP-0006</p>
+                          </div>
+                          <span class="font-bold text-clara-deep shrink-0">MXN 5,240</span>
+                        </li>
+                        <li class="py-1 flex items-center justify-between gap-2">
+                          <div class="truncate">
+                            <p class="font-semibold text-clara-deep truncate">Valeria Ventas</p>
+                            <p class="text-[9px] text-slate-400">Pujol · EXP-0005</p>
+                          </div>
+                          <span class="font-bold text-clara-deep shrink-0">MXN 3,860</span>
+                        </li>
+                        <li class="pt-1 flex items-center justify-between gap-2">
+                          <div class="truncate">
+                            <p class="font-semibold text-clara-deep truncate">Diego Diseñador</p>
+                            <p class="text-[9px] text-slate-400">Adobe · EXP-0004</p>
+                          </div>
+                          <span class="font-bold text-clara-deep shrink-0">USD 59.99</span>
+                        </li>
+                      </ul>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="mt-2.5 text-[11px] text-slate-500 text-center">
+              Clara Global Dashboard (<span class="font-medium text-clara-navy">Panel &amp; FX Controls</span>) — interactive preview modeled on Clara's live product demo
+            </p>
+          </div>
+        </div>
+
+        <!-- Slide Footer -->
+        <div class="mt-8 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+          <span>Prepared by <strong class="text-clara-slate font-semibold">Jaime Fernando Rojas Andaur</strong> · Country Lead Guatemala (Remote)</span>
+          <span>Clara Global · Commercial Entry Thesis</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 2: TARGET ACCOUNT MAP (WARM REGIONAL CLIENTS & LOCAL ANCHORS) -->
+    <!-- =================================================================== -->
+    <section
+      id="slide-2"
+      class="relative bg-white rounded-3xl border border-clara-border shadow-card overflow-hidden"
+    >
+      <div class="absolute inset-y-0 left-0 w-2 sm:w-2.5 bg-clara-blue"></div>
+
+      <div class="pl-6 sm:pl-10 pr-5 sm:pr-10 py-8 sm:py-12">
+        <!-- Header Row -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <p class="text-[11px] sm:text-xs font-bold tracking-[0.14em] uppercase text-clara-blue">
+            Guatemala Go-To-Market Brief <span class="text-slate-300 mx-1.5">|</span> Target Account Map
+          </p>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-clara-slate">
+            Slide 02 / 03
+          </span>
+        </div>
+
+        <h2 class="font-serif font-bold text-2xl sm:text-3xl lg:text-[38px] leading-[1.18] text-clara-navy max-w-4xl">
+          Immediate Pipeline: Warm Regional Clients &amp; Local Anchors
+        </h2>
+        <p class="mt-2.5 text-sm sm:text-base text-clara-slate max-w-3xl leading-relaxed">
+          Prioritizing high-TPV, multi-currency accounts from Day 1—rather than competing for low-margin local SME volume.
+        </p>
+
+        <!-- Main Grid: 7 Cols Ring Cards / 5 Cols Multi-Country Equipo & Rules UI -->
+        <div class="mt-8 grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
+
+          <!-- Left Column: 3 Tiered Account Rings -->
+          <div class="lg:col-span-7 space-y-4">
+            <!-- RING 1 -->
+            <article class="rounded-2xl border border-clara-border bg-white p-5 shadow-sm hover:border-green-300 transition">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold tracking-wide bg-clara-mintBg text-clara-mintText">
+                  RING 1 · WEEKS 1–4 · WARM HQ EXPANSION
+                </span>
+                <span class="text-[11px] font-semibold text-slate-400">Lowest CAC / Fastest Close</span>
+              </div>
+              <h3 class="mt-3 text-base font-bold text-clara-navy">
+                Existing Clara MX/CO Clients with Guatemala &amp; CAM Footprints
+              </h3>
+              <ul class="mt-2.5 space-y-2 text-xs sm:text-sm text-clara-slate">
+                <li class="flex items-start gap-2">
+                  <span class="text-clara-mintText font-bold mt-0.5">•</span>
+                  <span><strong class="text-clara-deep">Smart Fit</strong> — Verified MX/LatAm Clara client actively expanding physical branches in Guatemala City &amp; Mixco.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-clara-mintText font-bold mt-0.5">•</span>
+                  <span><strong class="text-clara-deep">BCD Travel</strong> — Verified CO Clara client with regional corporate travel &amp; TravelPay / Global synergy across Central America.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-clara-mintText font-bold mt-0.5">•</span>
+                  <span><strong class="text-clara-deep">VTEX &amp; Truora</strong> — Verified LatAm Clara clients operating distributed regional commercial and tech teams across CAM.</span>
+                </li>
+              </ul>
+            </article>
+
+            <!-- RING 2 -->
+            <article class="rounded-2xl border border-clara-border bg-white p-5 shadow-sm hover:border-blue-300 transition">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold tracking-wide bg-blue-100 text-blue-800">
+                  RING 2 · WEEKS 3–8 · GUATEMALA MULTINATIONALS
+                </span>
+                <span class="text-[11px] font-semibold text-slate-400">Highest Enterprise TPV</span>
+              </div>
+              <h3 class="mt-3 text-base font-bold text-clara-navy">
+                Local Cross-Border Conglomerates (SAP / NetSuite + Regional Travel)
+              </h3>
+              <ul class="mt-2.5 space-y-2 text-xs sm:text-sm text-clara-slate">
+                <li class="flex items-start gap-2">
+                  <span class="text-clara-blue font-bold mt-0.5">•</span>
+                  <span><strong class="text-clara-deep">Target Examples:</strong> CMI (Corporación Multi Inversiones), CBC / Grupo Mariposa, Pantaleon, Cementos Progreso.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-clara-blue font-bold mt-0.5">•</span>
+                  <span><strong class="text-clara-deep">Entry Angle:</strong> Eliminate manual multi-currency reimbursement bottlenecks across CAM, Mexico &amp; US corridors.</span>
+                </li>
+              </ul>
+            </article>
+
+            <!-- RING 3 -->
+            <article class="rounded-2xl border border-clara-border bg-white p-5 shadow-sm hover:border-purple-300 transition">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="inline-flex items-center px-3 py-1 rounded-full text-[11px] font-bold tracking-wide bg-purple-100 text-purple-800">
+                  RING 3 · WEEKS 6–12 · USD-BILLING HUBS
+                </span>
+                <span class="text-[11px] font-semibold text-slate-400">High Digital Adoption</span>
+              </div>
+              <h3 class="mt-3 text-base font-bold text-clara-navy">
+                BPOs, Shared Services &amp; High-Growth Tech/Export Teams
+              </h3>
+              <ul class="mt-2.5 space-y-2 text-xs sm:text-sm text-clara-slate">
+                <li class="flex items-start gap-2">
+                  <span class="text-purple-700 font-bold mt-0.5">•</span>
+                  <span><strong class="text-clara-deep">Target Examples:</strong> TELUS Digital Guatemala, Allied Global, regional SaaS &amp; agro-export groups.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-purple-700 font-bold mt-0.5">•</span>
+                  <span><strong class="text-clara-deep">Entry Angle:</strong> Automated approval rules, software/USD spend control, and real-time Clara Intelligence anomaly alerts.</span>
+                </li>
+              </ul>
+            </article>
+          </div>
+
+          <!-- Right Column: Interactive Replica of Clara Global Equipo / Multi-Country Table & Approval Rules -->
+          <div class="lg:col-span-5 flex flex-col">
+            <div class="flex-1 rounded-2xl bg-white border border-clara-border shadow-mockup overflow-hidden flex flex-col">
+              <!-- Dark Header Bar with View Switcher -->
+              <div class="bg-clara-navy px-4 py-3 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2">
+                  <span class="w-2 h-2 rounded-full bg-clara-mintBright"></span>
+                  <span class="text-xs font-bold text-white tracking-wide">EQUIPO / MULTI-COUNTRY</span>
+                </div>
+                <div class="flex items-center gap-1 bg-white/10 p-0.5 rounded-lg" role="tablist">
+                  <button
+                    type="button"
+                    data-s2-tab="equipo"
+                    class="s2-tab-btn px-2.5 py-1 rounded-md text-[10px] font-semibold bg-white text-clara-navy cursor-pointer transition"
+                  >
+                    Equipo
+                  </button>
+                  <button
+                    type="button"
+                    data-s2-tab="reglas"
+                    class="s2-tab-btn px-2.5 py-1 rounded-md text-[10px] font-medium text-slate-300 hover:text-white cursor-pointer transition"
+                  >
+                    Reglas
+                  </button>
+                </div>
+              </div>
+
+              <!-- TAB 1: EQUIPO (Multi-Country Table from screenshot) -->
+              <div id="s2-panel-equipo" class="p-4 flex-1 flex flex-col bg-[#FAFBFD]">
+                <div class="flex items-center justify-between gap-2 mb-3">
+                  <div>
+                    <h4 class="text-sm font-bold text-clara-deep">Equipo</h4>
+                    <p class="text-[10px] text-slate-500">Administra roles, ubicación y moneda de pago.</p>
+                  </div>
+                  <span class="px-2.5 py-1 rounded-lg bg-[#27519E] text-white text-[10px] font-semibold">+ Invitar usuario</span>
+                </div>
+
+                <!-- Interactive Country Filter Chips -->
+                <div class="flex flex-wrap items-center gap-1.5 mb-3">
+                  <button type="button" data-country-filter="ALL" class="country-chip px-2.5 py-1 rounded-full text-[10px] font-semibold bg-clara-navy text-white cursor-pointer transition">Todos (6)</button>
+                  <button type="button" data-country-filter="México" class="country-chip px-2.5 py-1 rounded-full text-[10px] font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer transition">México</button>
+                  <button type="button" data-country-filter="El Salvador" class="country-chip px-2.5 py-1 rounded-full text-[10px] font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer transition">El Salvador</button>
+                  <button type="button" data-country-filter="Bolivia" class="country-chip px-2.5 py-1 rounded-full text-[10px] font-medium bg-white border border-slate-200 text-slate-600 hover:bg-slate-50 cursor-pointer transition">Bolivia</button>
+                </div>
+
+                <!-- Responsive Table -->
+                <div class="bg-white rounded-xl border border-slate-200 overflow-x-auto flex-1">
+                  <table class="w-full text-left border-collapse text-[11px]">
+                    <thead>
+                      <tr class="border-b border-slate-100 text-[10px] text-slate-400 bg-slate-50/70">
+                        <th class="py-2 px-3 font-semibold">Nombre</th>
+                        <th class="py-2 px-2 font-semibold">Rol</th>
+                        <th class="py-2 px-2 font-semibold">Moneda</th>
+                        <th class="py-2 px-3 font-semibold">Ubicación</th>
+                      </tr>
+                    </thead>
+                    <tbody id="equipo-table-body" class="divide-y divide-slate-100">
+                      <tr data-country="México" class="hover:bg-slate-50/80">
+                        <td class="py-2.5 px-3">
+                          <p class="font-semibold text-clara-deep">Valeria Ventas</p>
+                          <p class="text-[9px] text-slate-400">EMP-006 · Ventas</p>
+                        </td>
+                        <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-medium">Empleado</span></td>
+                        <td class="py-2.5 px-2 font-semibold text-clara-deep">MXN</td>
+                        <td class="py-2.5 px-3 text-slate-600">México</td>
+                      </tr>
+                      <tr data-country="México" class="hover:bg-slate-50/80">
+                        <td class="py-2.5 px-3">
+                          <p class="font-semibold text-clara-deep">Diego Diseñador</p>
+                          <p class="text-[9px] text-slate-400">EMP-005 · Producto</p>
+                        </td>
+                        <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-medium">Empleado</span></td>
+                        <td class="py-2.5 px-2 font-semibold text-clara-deep">MXN</td>
+                        <td class="py-2.5 px-3 text-slate-600">México</td>
+                      </tr>
+                      <tr data-country="Bolivia" class="hover:bg-slate-50/80">
+                        <td class="py-2.5 px-3">
+                          <p class="font-semibold text-clara-deep">Abel Moya</p>
+                          <p class="text-[9px] text-slate-400">EMP-004 · Ops</p>
+                        </td>
+                        <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded-full bg-slate-100 text-slate-600 text-[10px] font-medium">Empleado</span></td>
+                        <td class="py-2.5 px-2 font-semibold text-clara-deep">BOB</td>
+                        <td class="py-2.5 px-3 text-slate-600">Bolivia</td>
+                      </tr>
+                      <tr data-country="El Salvador" class="hover:bg-slate-50/80 bg-blue-50/30">
+                        <td class="py-2.5 px-3">
+                          <p class="font-semibold text-clara-deep">Mario Gerente</p>
+                          <p class="text-[9px] text-slate-400">EMP-003 · Ventas CAM</p>
+                        </td>
+                        <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded-full bg-blue-100 text-blue-700 text-[10px] font-semibold">Manager</span></td>
+                        <td class="py-2.5 px-2 font-semibold text-clara-deep">MXN</td>
+                        <td class="py-2.5 px-3 font-semibold text-clara-blue">El Salvador</td>
+                      </tr>
+                      <tr data-country="México" class="hover:bg-slate-50/80">
+                        <td class="py-2.5 px-3">
+                          <p class="font-semibold text-clara-deep">Carla Contadora</p>
+                          <p class="text-[9px] text-slate-400">EMP-002 · Finanzas</p>
+                        </td>
+                        <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded-full bg-clara-mintBg text-clara-mintText text-[10px] font-semibold">Contador</span></td>
+                        <td class="py-2.5 px-2 font-semibold text-clara-deep">MXN</td>
+                        <td class="py-2.5 px-3 text-slate-600">México</td>
+                      </tr>
+                      <tr data-country="Bolivia" class="hover:bg-slate-50/80">
+                        <td class="py-2.5 px-3">
+                          <p class="font-semibold text-clara-deep">Valeria Ferrufino</p>
+                          <p class="text-[9px] text-slate-400">EMP-001 · HQ</p>
+                        </td>
+                        <td class="py-2.5 px-2"><span class="px-2 py-0.5 rounded-full bg-clara-navy text-white text-[10px] font-semibold">Owner</span></td>
+                        <td class="py-2.5 px-2 text-slate-400">USD/FX</td>
+                        <td class="py-2.5 px-3 text-slate-600">Bolivia</td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+
+                <!-- Guatemala Extension Callout -->
+                <div class="mt-3 rounded-xl bg-blue-50/80 border border-blue-100 px-3 py-2 flex items-center gap-2 text-[10px] text-clara-navy">
+                  <span class="font-bold text-clara-blue">GTQ / USD Ready:</span>
+                  <span>Same platform extends seamlessly to Guatemala subsidiaries under HQ rules.</span>
+                </div>
+              </div>
+
+              <!-- TAB 2: REGLAS DE APROBACIÓN (From screenshot image_173b02.jpg) -->
+              <div id="s2-panel-reglas" class="hidden p-4 flex-1 flex-col bg-[#FAFBFD]">
+                <div class="mb-3">
+                  <h4 class="text-sm font-bold text-clara-deep">Reglas de aprobación</h4>
+                  <p class="text-[10px] text-slate-500">Automatiza revisiones por moneda, categoría y monto.</p>
+                </div>
+                <div class="space-y-2 text-[11px]">
+                  <div class="bg-white rounded-xl border border-slate-200 p-2.5 flex items-center justify-between gap-2">
+                    <div>
+                      <p class="font-bold text-clara-deep">1. Auto-aprobar gastos menores</p>
+                      <p class="text-[10px] text-slate-500">Compras de oficina debajo de MX$1,000.</p>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-700 text-[10px] font-semibold shrink-0">Auto-aprobar</span>
+                  </div>
+                  <div class="bg-white rounded-xl border border-slate-200 p-2.5 flex items-center justify-between gap-2">
+                    <div>
+                      <p class="font-bold text-clara-deep">3. Software en USD a Contabilidad</p>
+                      <p class="text-[10px] text-slate-500">Licencias facturadas en dólares revisadas por FX.</p>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-semibold shrink-0">Enviar FX</span>
+                  </div>
+                  <div class="bg-white rounded-xl border border-slate-200 p-2.5 flex items-center justify-between gap-2">
+                    <div>
+                      <p class="font-bold text-clara-deep">4. Marketing alto: doble aprobación</p>
+                      <p class="text-[10px] text-slate-500">Arriba de MX$10,000 pasa por manager y Contabilidad.</p>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full bg-slate-200 text-slate-700 text-[10px] font-semibold shrink-0">Varios pasos</span>
+                  </div>
+                  <div class="bg-white rounded-xl border border-slate-200 p-2.5 flex items-center justify-between gap-2">
+                    <div>
+                      <p class="font-bold text-clara-deep">5. Rechazar atenciones excesivas</p>
+                      <p class="text-[10px] text-slate-500">Atención a clientes arriba de MX$5,000 por evento.</p>
+                    </div>
+                    <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-semibold shrink-0">Auto-rechazar</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+            <p class="mt-2.5 text-[11px] text-slate-500 text-center">
+              Multi-country, multi-currency team management built for Central American corridors
+            </p>
+          </div>
+        </div>
+
+        <!-- Slide Footer -->
+        <div class="mt-8 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+          <span>Prepared by <strong class="text-clara-slate font-semibold">Jaime Fernando Rojas Andaur</strong> · Country Lead Guatemala (Remote)</span>
+          <span>Clara Global · Account Prioritization</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SLIDE 3: 90-DAY COMMERCIAL EXECUTION & PIPELINE ENGINE              -->
+    <!-- =================================================================== -->
+    <section
+      id="slide-3"
+      class="relative bg-white rounded-3xl border border-clara-border shadow-card overflow-hidden"
+    >
+      <div class="absolute inset-y-0 left-0 w-2 sm:w-2.5 bg-gradient-to-b from-clara-blue to-clara-magenta"></div>
+
+      <div class="pl-6 sm:pl-10 pr-5 sm:pr-10 py-8 sm:py-12">
+        <!-- Header Row -->
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+          <p class="text-[11px] sm:text-xs font-bold tracking-[0.14em] uppercase text-clara-blue">
+            Guatemala Go-To-Market Brief <span class="text-slate-300 mx-1.5">|</span> 90-Day Execution Plan
+          </p>
+          <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-slate-100 text-clara-slate">
+            Slide 03 / 03
+          </span>
+        </div>
+
+        <h2 class="font-serif font-bold text-2xl sm:text-3xl lg:text-[38px] leading-[1.18] text-clara-navy max-w-4xl">
+          First 90 Days: From Zero Pipeline to Repeatable Guatemala Playbook
+        </h2>
+        <p class="mt-2.5 text-sm sm:text-base text-clara-slate max-w-3xl leading-relaxed">
+          Hands-on enterprise hunting powered by AI-assisted prospecting, HubSpot discipline, and Mexico HQ alignment.
+        </p>
+
+        <!-- Top 3-Column Horizontal Phase Strip -->
+        <div class="mt-8 grid grid-cols-1 md:grid-cols-3 gap-5">
+          <!-- PHASE 1 -->
+          <article class="rounded-2xl border border-clara-border bg-white overflow-hidden shadow-sm flex flex-col">
+            <div class="bg-clara-navy px-5 py-3.5 flex items-center justify-between">
+              <span class="text-[11px] font-bold tracking-wider uppercase text-blue-300">Phase 1 · Days 1–30</span>
+              <span class="w-6 h-6 rounded-full bg-white/10 text-white text-[11px] font-bold flex items-center justify-center">1</span>
+            </div>
+            <div class="p-5 flex-1">
+              <h3 class="text-base font-bold text-clara-navy">Map &amp; Activate</h3>
+              <ul class="mt-3 space-y-2.5 text-xs sm:text-sm text-clara-slate leading-relaxed">
+                <li class="flex items-start gap-2">
+                  <span class="text-clara-blue font-bold">→</span>
+                  <span>Audit Mexico/Colombia parent accounts with Guatemala subsidiaries alongside HQ CS/Sales.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-clara-blue font-bold">→</span>
+                  <span>Build prioritized 120-account ICP database in HubSpot (CFO, Finance Director, HR/Ops).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-clara-blue font-bold">→</span>
+                  <span>Launch AI-assisted account research &amp; personalized multi-channel outbound (LinkedIn + email + local warm intros).</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- PHASE 2 -->
+          <article class="rounded-2xl border border-clara-border bg-white overflow-hidden shadow-sm flex flex-col">
+            <div class="bg-clara-navy px-5 py-3.5 flex items-center justify-between">
+              <span class="text-[11px] font-bold tracking-wider uppercase text-blue-300">Phase 2 · Days 31–60</span>
+              <span class="w-6 h-6 rounded-full bg-white/10 text-white text-[11px] font-bold flex items-center justify-center">2</span>
+            </div>
+            <div class="p-5 flex-1">
+              <h3 class="text-base font-bold text-clara-navy">Discover &amp; Close Pilots</h3>
+              <ul class="mt-3 space-y-2.5 text-xs sm:text-sm text-clara-slate leading-relaxed">
+                <li class="flex items-start gap-2">
+                  <span class="text-clara-blue font-bold">→</span>
+                  <span>Run consultative demos anchored on TPV consolidation, FX visibility, and ERP closing speed.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-clara-blue font-bold">→</span>
+                  <span>Deploy Clara Intelligence use cases (auto-approval rules + spend anomaly alerts) as CFO hook.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-clara-blue font-bold">→</span>
+                  <span>Close first 3–5 anchor pilots and relay local Guatemala compliance/UX feedback directly to Mexico Product.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+
+          <!-- PHASE 3 -->
+          <article class="rounded-2xl border border-clara-border bg-white overflow-hidden shadow-sm flex flex-col">
+            <div class="bg-clara-navy px-5 py-3.5 flex items-center justify-between">
+              <span class="text-[11px] font-bold tracking-wider uppercase text-blue-300">Phase 3 · Days 61–90</span>
+              <span class="w-6 h-6 rounded-full bg-white/10 text-white text-[11px] font-bold flex items-center justify-center">3</span>
+            </div>
+            <div class="p-5 flex-1">
+              <h3 class="text-base font-bold text-clara-navy">Expand TPV &amp; Scale</h3>
+              <ul class="mt-3 space-y-2.5 text-xs sm:text-sm text-clara-slate leading-relaxed">
+                <li class="flex items-start gap-2">
+                  <span class="text-clara-blue font-bold">→</span>
+                  <span>Convert initial pilots into multi-department rollouts to accelerate Total Payment Volume (TPV).</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-clara-blue font-bold">→</span>
+                  <span>Host an executive CFO/Finance Leaders roundtable in Guatemala City to drive referral pipeline.</span>
+                </li>
+                <li class="flex items-start gap-2">
+                  <span class="text-clara-blue font-bold">→</span>
+                  <span>Deliver codified Guatemala GTM playbook + Q2 forecast ready for territory scaling.</span>
+                </li>
+              </ul>
+            </div>
+          </article>
+        </div>
+
+        <!-- Bottom Split Band: Left Navy KPI Scorecard / Right Interactive Clara Intelligence UI -->
+        <div class="mt-7 grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+
+          <!-- Bottom-Left: Deep Navy Target KPI Box with Gradient Stripe -->
+          <div class="lg:col-span-5 rounded-2xl bg-clara-navy text-white overflow-hidden shadow-mockup flex flex-col justify-between">
+            <div>
+              <div class="h-2 w-full bg-gradient-to-r from-clara-blue via-purple-500 to-clara-magenta"></div>
+              <div class="p-6">
+                <p class="text-[11px] font-bold tracking-[0.14em] uppercase text-blue-300">
+                  90-Day Territory KPI Targets
+                </p>
+                <p class="mt-1.5 text-xs text-slate-300 leading-relaxed">
+                  Clear, measurable execution milestones tracked weekly in HubSpot with Mexico GTM leadership.
+                </p>
+
+                <div class="mt-6 space-y-5">
+                  <div class="flex items-baseline gap-4 pb-4 border-b border-white/10">
+                    <span class="font-serif text-3xl sm:text-4xl font-bold text-clara-mintBright shrink-0 w-24">120+</span>
+                    <p class="text-xs sm:text-sm text-slate-200 leading-snug">
+                      Named Enterprise Accounts Mapped in HubSpot ICP Database
+                    </p>
+                  </div>
+                  <div class="flex items-baseline gap-4 pb-4 border-b border-white/10">
+                    <span class="font-serif text-3xl sm:text-4xl font-bold text-clara-mintBright shrink-0 w-24">25+</span>
+                    <p class="text-xs sm:text-sm text-slate-200 leading-snug">
+                      CFO &amp; Finance Director Discovery Meetings Conducted
+                    </p>
+                  </div>
+                  <div class="flex items-baseline gap-4">
+                    <span class="font-serif text-3xl sm:text-4xl font-bold text-clara-mintBright shrink-0 w-24">3–5</span>
+                    <p class="text-xs sm:text-sm text-slate-200 leading-snug">
+                      High-TPV Anchor Pilots Closed &amp; Deployed
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-6 py-3.5 bg-white/5 border-t border-white/10 flex items-center justify-between text-[11px] text-slate-300">
+              <span>HubSpot + AI Outbound Engine</span>
+              <span class="text-clara-mintBright font-semibold">Q1 Launch Ready</span>
+            </div>
+          </div>
+
+          <!-- Bottom-Right: Interactive Clara Intelligence Showcase (Analíticas / Alertas / Sugerencias) -->
+          <div class="lg:col-span-7 rounded-2xl bg-white border border-clara-border shadow-mockup overflow-hidden flex flex-col">
+            <!-- Header & Tab Switcher -->
+            <div class="bg-gradient-to-r from-clara-blue via-purple-600 to-clara-magenta px-4 py-3 flex flex-wrap items-center justify-between gap-2 text-white">
+              <div class="flex items-center gap-1.5 text-xs font-bold">
+                <span>✦</span>
+                <span>Clara Intelligence · CFO Differentiation Hook</span>
+              </div>
+              <div class="flex items-center gap-1 bg-black/20 p-0.5 rounded-lg" role="tablist">
+                <button
+                  type="button"
+                  data-s3-tab="analiticas"
+                  class="s3-tab-btn px-2.5 py-1 rounded-md text-[10px] font-semibold bg-white text-clara-navy cursor-pointer transition"
+                >
+                  Analíticas
+                </button>
+                <button
+                  type="button"
+                  data-s3-tab="alertas"
+                  class="s3-tab-btn px-2.5 py-1 rounded-md text-[10px] font-medium text-white/85 hover:text-white cursor-pointer transition"
+                >
+                  Alertas
+                </button>
+                <button
+                  type="button"
+                  data-s3-tab="sugerencias"
+                  class="s3-tab-btn px-2.5 py-1 rounded-md text-[10px] font-medium text-white/85 hover:text-white cursor-pointer transition"
+                >
+                  Sugerencias
+                </button>
+              </div>
+            </div>
+
+            <!-- TAB 1: ANALÍTICAS & PRONÓSTICO (From image_173a27.jpg) -->
+            <div id="s3-panel-analiticas" class="p-4 bg-[#FAFBFD] flex-1 flex flex-col justify-between gap-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="bg-white rounded-xl border border-slate-200 p-3">
+                  <p class="text-[10px] font-bold text-clara-blue uppercase tracking-wider">Resumen IA · Northwind Studio</p>
+                  <p class="mt-1.5 text-xs text-clara-deep leading-relaxed">
+                    Total spend over the last 12 months was <strong>134.7K MXN</strong> across 22 expenses (avg 6.1K each), concentrated in October (52.9K) and November (81.7K).
+                  </p>
+                </div>
+                <div class="bg-white rounded-xl border border-slate-200 p-3">
+                  <span class="inline-flex w-6 h-6 rounded-lg bg-gradient-to-br from-clara-blue to-clara-magenta text-white items-center justify-center text-[10px] font-bold">◉</span>
+                  <p class="mt-1.5 text-xs font-bold text-purple-700">Spend fully concentrated in two months</p>
+                  <p class="mt-1 text-[11px] text-slate-500">Automated anomaly &amp; seasonality detection ready for CFO review.</p>
+                </div>
+              </div>
+
+              <!-- 4 Mini KPI Tiles -->
+              <div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                <div class="bg-white rounded-xl border border-slate-200 p-2.5">
+                  <p class="text-[9px] text-slate-500">Este mes</p>
+                  <p class="text-xs font-bold text-clara-deep mt-0.5">MXN 0</p>
+                </div>
+                <div class="bg-white rounded-xl border border-slate-200 p-2.5">
+                  <p class="text-[9px] text-slate-500">Pronóstico próx. mes</p>
+                  <p class="text-xs font-bold text-clara-blue mt-0.5">MXN 22,443</p>
+                </div>
+                <div class="bg-white rounded-xl border border-slate-200 p-2.5">
+                  <p class="text-[9px] text-slate-500">Promedio por gasto</p>
+                  <p class="text-xs font-bold text-clara-deep mt-0.5">MXN 6,121</p>
+                </div>
+                <div class="bg-white rounded-xl border border-slate-200 p-2.5">
+                  <p class="text-[9px] text-slate-500">Tiempo aprobación</p>
+                  <p class="text-xs font-bold text-clara-mintText mt-0.5">1 día</p>
+                </div>
+              </div>
+
+              <!-- Monthly Spend Bar Chart Replica -->
+              <div class="bg-white rounded-xl border border-slate-200 p-3">
+                <div class="flex items-center justify-between mb-2">
+                  <p class="text-[11px] font-bold text-clara-deep">Gasto mensual (Últimos 12 meses)</p>
+                  <span class="text-[10px] text-slate-400">Moneda base: MXN</span>
+                </div>
+                <div class="h-24 flex items-end justify-between gap-1.5 pt-3 border-b border-slate-100 px-1">
+                  <div class="flex-1 flex flex-col items-center"><div class="w-full h-1 bg-slate-100 rounded-t"></div><span class="text-[9px] text-slate-400 mt-1">May</span></div>
+                  <div class="flex-1 flex flex-col items-center"><div class="w-full h-1 bg-slate-100 rounded-t"></div><span class="text-[9px] text-slate-400 mt-1">Jun</span></div>
+                  <div class="flex-1 flex flex-col items-center"><div class="w-full h-1 bg-slate-100 rounded-t"></div><span class="text-[9px] text-slate-400 mt-1">Jul</span></div>
+                  <div class="flex-1 flex flex-col items-center"><div class="w-full h-1 bg-slate-100 rounded-t"></div><span class="text-[9px] text-slate-400 mt-1">Aug</span></div>
+                  <div class="flex-1 flex flex-col items-center"><div class="w-full h-1 bg-slate-100 rounded-t"></div><span class="text-[9px] text-slate-400 mt-1">Sep</span></div>
+                  <div class="flex-1 flex flex-col items-center group">
+                    <span class="text-[9px] font-bold text-clara-navy mb-0.5">52.9K</span>
+                    <div class="w-full h-11 rounded-t-md bg-gradient-to-t from-clara-magenta via-purple-600 to-clara-blue"></div>
+                    <span class="text-[9px] font-semibold text-clara-navy mt-1">Oct</span>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center group">
+                    <span class="text-[9px] font-bold text-clara-navy mb-0.5">81.7K</span>
+                    <div class="w-full h-16 rounded-t-md bg-gradient-to-t from-clara-magenta via-purple-600 to-clara-blue"></div>
+                    <span class="text-[9px] font-semibold text-clara-navy mt-1">Nov</span>
+                  </div>
+                  <div class="flex-1 flex flex-col items-center"><div class="w-full h-1 bg-slate-100 rounded-t"></div><span class="text-[9px] text-slate-400 mt-1">Dec</span></div>
+                </div>
+              </div>
+            </div>
+
+            <!-- TAB 2: ALERTAS DE GASTOS (From image_173a4a.jpg) -->
+            <div id="s3-panel-alertas" class="hidden p-4 bg-[#FAFBFD] flex-1 flex-col gap-3">
+              <p class="text-[11px] text-slate-500">
+                Gastos que Clara Intelligence sugiere revisar — sugerencias en tiempo real sin bloquear la operación.
+              </p>
+              <!-- Alert #13 -->
+              <div class="bg-white rounded-xl border border-slate-200 p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-full bg-rose-100 text-rose-700 text-[10px] font-bold">Alta</span>
+                    <span class="text-xs font-bold text-clara-deep">#13 · Valeria Ventas</span>
+                  </div>
+                  <span class="text-xs font-bold text-clara-deep">MXN 9,400.00</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-blue-50 text-clara-blue text-[10px] font-semibold">Importe atípico</span>
+                  <span class="px-2 py-0.5 rounded-md bg-blue-50 text-clara-blue text-[10px] font-semibold">Marca de política</span>
+                </div>
+                <p class="text-[11px] text-slate-600 leading-relaxed">
+                  El monto es <strong>4.1 desviaciones estándar</strong> arriba de la mediana de atención a clientes de los últimos 90 días (MX$2,300) y venía marcado fuera de política.
+                </p>
+              </div>
+              <!-- Alert #12 -->
+              <div class="bg-white rounded-xl border border-slate-200 p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <div class="flex items-center gap-2">
+                    <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">Media</span>
+                    <span class="text-xs font-bold text-clara-deep">#12 · Valeria Ventas</span>
+                  </div>
+                  <span class="text-xs font-bold text-clara-deep">MXN 18,500.00</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                  <span class="px-2 py-0.5 rounded-md bg-blue-50 text-clara-blue text-[10px] font-semibold">Justo bajo un límite</span>
+                </div>
+                <p class="text-[11px] text-slate-600 leading-relaxed">
+                  Tres gastos del mismo solicitante en 30 días caen entre <strong>92% y 99% del umbral</strong> de doble aprobación. Puede ser coincidencia o partición deliberada.
+                </p>
+              </div>
+            </div>
+
+            <!-- TAB 3: SUGERENCIAS DE REGLAS (From image_173a85.jpg) -->
+            <div id="s3-panel-sugerencias" class="hidden p-4 bg-[#FAFBFD] flex-1 flex-col gap-3">
+              <p class="text-[11px] text-slate-500">
+                Reglas aprendidas automáticamente de cómo aprueba el equipo financiero.
+              </p>
+              <div class="bg-white rounded-xl border border-slate-200 p-3.5 space-y-2">
+                <span class="inline-flex px-2 py-0.5 rounded-full bg-clara-mintBg text-clara-mintText text-[10px] font-bold">✦ Alta confianza</span>
+                <p class="text-xs font-bold text-clara-deep">Auto-aprobar empleados hasta MXN 500.00 (Viajes)</p>
+                <p class="text-[11px] text-slate-600">
+                  Los últimos 14 gastos de viaje debajo de MX$500 se aprobaron sin excepción (mediana de 6 horas de espera).
+                </p>
+                <div class="grid grid-cols-3 gap-2 pt-1 text-[10px] text-slate-500 border-t border-slate-100">
+                  <span>Decisiones: <strong class="text-clara-deep">14</strong></span>
+                  <span>Aprobadas: <strong class="text-clara-mintText">100%</strong></span>
+                  <span>Ahorro: <strong class="text-clara-deep">372 min</strong></span>
+                </div>
+              </div>
+              <div class="bg-white rounded-xl border border-slate-200 p-3.5 space-y-2">
+                <span class="inline-flex px-2 py-0.5 rounded-full bg-amber-100 text-amber-800 text-[10px] font-bold">✦ Confianza media</span>
+                <p class="text-xs font-bold text-clara-deep">Auto-aprobar empleados hasta MXN 1,200.00 (Capacitación)</p>
+                <p class="text-[11px] text-slate-600">
+                  11 de 12 solicitudes aprobadas en 90 días; el único rechazo fue un curso duplicado.
+                </p>
+                <div class="grid grid-cols-3 gap-2 pt-1 text-[10px] text-slate-500 border-t border-slate-100">
+                  <span>Decisiones: <strong class="text-clara-deep">12</strong></span>
+                  <span>Aprobadas: <strong class="text-clara-deep">92%</strong></span>
+                  <span>Tiempo típico: <strong class="text-clara-deep">1440 min</strong></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Slide Footer -->
+        <div class="mt-8 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400">
+          <span>Prepared by <strong class="text-clara-slate font-semibold">Jaime Fernando Rojas Andaur</strong> · Country Lead Guatemala (Remote)</span>
+          <span>Clara Global · 90-Day Territory Execution</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- EXECUTIVE AUTHOR SIGN-OFF & SOURCES                                 -->
+    <!-- =================================================================== -->
+    <footer class="rounded-2xl bg-clara-navy text-white p-6 sm:p-8 shadow-card">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div>
+          <p class="text-[11px] font-bold uppercase tracking-[0.14em] text-blue-300">
+            Country Lead Guatemala (Remote) · Candidate Portfolio Brief
+          </p>
+          <h3 class="mt-1.5 font-serif text-xl sm:text-2xl font-bold text-white">
+            Jaime Fernando Rojas Andaur
+          </h3>
+          <p class="mt-1.5 text-xs sm:text-sm text-slate-300 max-w-2xl leading-relaxed">
+            13+ years leading regional commercial strategy, enterprise accounts, and AI-enabled digital workflows across Central America and LATAM.
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-3 shrink-0">
+          <a
+            href="#slide-1"
+            class="px-4 py-2.5 rounded-full text-xs font-semibold bg-white/10 hover:bg-white/20 text-white border border-white/15 transition"
+          >
+            Back to Top ↑
+          </a>
+        </div>
+      </div>
+      <div class="mt-6 pt-4 border-t border-white/10 text-[11px] text-slate-400 leading-relaxed">
+        Note: Ring 1 expansion accounts reference publicly featured Clara LatAm clients (clara.com/es-mx/clientes &amp; clara.com/es-co/clientes). Product UI panels are interactive conceptual illustrations modeled directly on Clara Global's public demo experience.
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- INTERACTIVE JAVASCRIPT (Tabs, Filters, Nav Highlight, Copy & Print)   -->
+  <!-- ===================================================================== -->
+  <script>
+    (function () {
+      'use strict';
+
+      /**
+       * Display a brief, accessible toast notification without using alert().
+       * @param {string} message - Text to show in the toast.
+       */
+      function showToast(message) {
+        try {
+          const banner = document.getElementById('toast-banner');
+          const msgEl = document.getElementById('toast-message');
+          if (!banner || !msgEl) return;
+
+          msgEl.textContent = message;
+          banner.classList.remove('hidden');
+          banner.classList.add('flex');
+
+          clearTimeout(window.__claraToastTimer);
+          window.__claraToastTimer = setTimeout(() => {
+            banner.classList.add('hidden');
+            banner.classList.remove('flex');
+          }, 3000);
+        } catch (err) {
+          console.error('Toast notification error:', err);
+        }
+      }
+
+      /**
+       * Initialize Slide 1 interactive demo role buttons.
+       */
+      function initSlide1RoleToggle() {
+        try {
+          const buttons = document.querySelectorAll('.role-btn');
+          const caption = document.getElementById('demo-role-caption');
+
+          buttons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const selectedRole = btn.getAttribute('data-demo-role') || 'Administrador';
+              buttons.forEach((b) => {
+                b.classList.remove('bg-[#0B6CA8]', 'text-white', 'font-semibold');
+                b.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-600', 'font-medium');
+              });
+              btn.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-600', 'font-medium');
+              btn.classList.add('bg-[#0B6CA8]', 'text-white', 'font-semibold');
+
+              if (caption) {
+                caption.innerHTML =
+                  'Vista <span class="font-semibold text-clara-navy">' +
+                  selectedRole +
+                  '</span> · Resumen de Northwind Studio';
+              }
+            });
+          });
+        } catch (err) {
+          console.error('Slide 1 toggle error:', err);
+        }
+      }
+
+      /**
+       * Initialize Slide 2 tab switching (Equipo vs Reglas) and live country filter.
+       */
+      function initSlide2Interactions() {
+        try {
+          const tabBtns = document.querySelectorAll('.s2-tab-btn');
+          const equipoPanel = document.getElementById('s2-panel-equipo');
+          const reglasPanel = document.getElementById('s2-panel-reglas');
+
+          tabBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const target = btn.getAttribute('data-s2-tab');
+              tabBtns.forEach((b) => {
+                b.classList.remove('bg-white', 'text-clara-navy', 'font-semibold');
+                b.classList.add('text-slate-300', 'font-medium');
+              });
+              btn.classList.add('bg-white', 'text-clara-navy', 'font-semibold');
+              btn.classList.remove('text-slate-300', 'font-medium');
+
+              if (target === 'equipo') {
+                equipoPanel.classList.remove('hidden');
+                equipoPanel.classList.add('flex');
+                reglasPanel.classList.add('hidden');
+                reglasPanel.classList.remove('flex');
+              } else {
+                reglasPanel.classList.remove('hidden');
+                reglasPanel.classList.add('flex');
+                equipoPanel.classList.add('hidden');
+                equipoPanel.classList.remove('flex');
+              }
+            });
+          });
+
+          const countryChips = document.querySelectorAll('.country-chip');
+          const rows = document.querySelectorAll('#equipo-table-body tr');
+
+          countryChips.forEach((chip) => {
+            chip.addEventListener('click', () => {
+              const filter = chip.getAttribute('data-country-filter');
+              countryChips.forEach((c) => {
+                c.classList.remove('bg-clara-navy', 'text-white', 'font-semibold');
+                c.classList.add('bg-white', 'border', 'border-slate-200', 'text-slate-600', 'font-medium');
+              });
+              chip.classList.remove('bg-white', 'border', 'border-slate-200', 'text-slate-600', 'font-medium');
+              chip.classList.add('bg-clara-navy', 'text-white', 'font-semibold');
+
+              rows.forEach((row) => {
+                const rowCountry = row.getAttribute('data-country');
+                if (filter === 'ALL' || rowCountry === filter) {
+                  row.classList.remove('hidden');
+                } else {
+                  row.classList.add('hidden');
+                }
+              });
+            });
+          });
+        } catch (err) {
+          console.error('Slide 2 interaction error:', err);
+        }
+      }
+
+      /**
+       * Initialize Slide 3 Clara Intelligence interactive tabs (Analíticas / Alertas / Sugerencias).
+       */
+      function initSlide3Tabs() {
+        try {
+          const tabBtns = document.querySelectorAll('.s3-tab-btn');
+          const panels = {
+            analiticas: document.getElementById('s3-panel-analiticas'),
+            alertas: document.getElementById('s3-panel-alertas'),
+            sugerencias: document.getElementById('s3-panel-sugerencias'),
+          };
+
+          tabBtns.forEach((btn) => {
+            btn.addEventListener('click', () => {
+              const target = btn.getAttribute('data-s3-tab');
+              tabBtns.forEach((b) => {
+                b.classList.remove('bg-white', 'text-clara-navy', 'font-semibold');
+                b.classList.add('text-white/85', 'font-medium');
+              });
+              btn.classList.add('bg-white', 'text-clara-navy', 'font-semibold');
+              btn.classList.remove('text-white/85', 'font-medium');
+
+              Object.keys(panels).forEach((key) => {
+                const el = panels[key];
+                if (!el) return;
+                if (key === target) {
+                  el.classList.remove('hidden');
+                  el.classList.add('flex');
+                } else {
+                  el.classList.add('hidden');
+                  el.classList.remove('flex');
+                }
+              });
+            });
+          });
+        } catch (err) {
+          console.error('Slide 3 tab error:', err);
+        }
+      }
+
+      /**
+       * Highlight the active navigation pill as the reader scrolls through the 3 brochure sections.
+       */
+      function initScrollSpy() {
+        try {
+          const sections = ['slide-1', 'slide-2', 'slide-3']
+            .map((id) => document.getElementById(id))
+            .filter(Boolean);
+          const navLinks = document.querySelectorAll('.nav-pill');
+
+          if (!('IntersectionObserver' in window) || sections.length === 0) return;
+
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (!entry.isIntersecting) return;
+                const activeId = entry.target.id;
+                navLinks.forEach((link) => {
+                  const linkTarget = link.getAttribute('data-nav-link');
+                  if (linkTarget === activeId) {
+                    link.classList.add('bg-white', 'text-clara-navy', 'font-semibold', 'shadow-sm');
+                    link.classList.remove('text-clara-slate', 'font-medium');
+                  } else {
+                    link.classList.remove('bg-white', 'text-clara-navy', 'font-semibold', 'shadow-sm');
+                    link.classList.add('text-clara-slate', 'font-medium');
+                  }
+                });
+              });
+            },
+            { rootMargin: '-35% 0px -50% 0px', threshold: 0.05 }
+          );
+
+          sections.forEach((sec) => observer.observe(sec));
+        } catch (err) {
+          console.error('Scroll spy error:', err);
+        }
+      }
+
+      /**
+       * Wire up Print/PDF and Copy Summary buttons using document.execCommand('copy') for iFrame safety.
+       */
+      function initHeaderActions() {
+        try {
+          const printBtn = document.getElementById('print-btn');
+          if (printBtn) {
+            printBtn.addEventListener('click', () => {
+              window.print();
+            });
+          }
+
+          const copyBtn = document.getElementById('copy-summary-btn');
+          if (copyBtn) {
+            copyBtn.addEventListener('click', () => {
+              const summaryText =
+                'Clara Global — Guatemala Go-To-Market Executive Brief (Jaime Fernando Rojas Andaur)\n' +
+                '• Wedge 1 (Warm Expansion): Smart Fit, BCD Travel, VTEX, Truora\n' +
+                '• Wedge 2 (Local Multinationals): CMI, CBC/Grupo Mariposa, Pantaleon, Cementos Progreso\n' +
+                '• Wedge 3 (USD Hubs): TELUS Digital Guatemala, Allied Global\n' +
+                '• 90-Day Targets: 120+ Named Accounts | 25+ CFO Discovery Meetings | 3–5 Anchor Pilots';
+
+              const textarea = document.createElement('textarea');
+              textarea.value = summaryText;
+              textarea.setAttribute('readonly', '');
+              textarea.style.position = 'fixed';
+              textarea.style.opacity = '0';
+              document.body.appendChild(textarea);
+              textarea.select();
+              const ok = document.execCommand('copy');
+              document.body.removeChild(textarea);
+
+              showToast(ok ? 'Executive brief summary copied!' : 'Unable to copy automatically.');
+            });
+          }
+        } catch (err) {
+          console.error('Header action error:', err);
+        }
+      }
+
+      // Boot all interactive features on DOM ready
+      document.addEventListener('DOMContentLoaded', () => {
+        initSlide1RoleToggle();
+        initSlide2Interactions();
+        initSlide3Tabs();
+        initScrollSpy();
+        initHeaderActions();
+      });
+    })();
+  </script>
+</body>
+</html>
